@@ -1429,3 +1429,29 @@ img{
     }
 
 }
+
+
+/* Unified itinerary typography — applies to all itinerary sections. */
+#itineraryScreen { --copy-size: 20px; --label-size: 15px; --heading-size: 19px; }
+#itineraryScreen .section { font-size: var(--copy-size); line-height: 1.65; font-weight: 400; font-style: normal; color: #54483f; }
+#itineraryScreen .section + .section { margin-top: 48px; }
+#itineraryScreen .section h2 { font-size: var(--heading-size); line-height: 1.4; font-weight: 500; font-style: normal; letter-spacing: .20em; margin: 0 0 20px; }
+#itineraryScreen .section p, #itineraryScreen #extendStayText { font-size: var(--copy-size); line-height: 1.65; font-weight: 400; font-style: normal; text-align: left; margin: 0 0 14px; max-width: none; }
+#itineraryScreen .section p:last-child { margin-bottom: 0; }
+#itineraryScreen .section h3 { font-size: var(--copy-size); line-height: 1.4; font-weight: 600; font-style: normal; margin: 22px 0 6px; }
+#itineraryScreen .section .itinerary-date { font-size: var(--copy-size); font-style: italic; color: #75685d; margin-bottom: 16px; }
+#itineraryScreen .section .row { align-items: baseline; gap: 18px; padding: 12px 0; }
+#itineraryScreen .section .row span:first-child { font-size: var(--label-size); font-weight: 500; font-style: normal; flex: 0 0 auto; }
+#itineraryScreen .section .row span:last-child { font-size: var(--copy-size); font-weight: 400; font-style: normal; min-width: 0; overflow-wrap: anywhere; }
+#itineraryScreen .section .row + p { margin-top: 16px; }
+#itineraryScreen .section .transport-note, #itineraryScreen .section .assistance-note { font-size: calc(var(--copy-size) - 1px); font-style: italic; color: #75685d; margin-top: 16px; }
+#itineraryScreen .section strong { font-weight: 600; }
+#itineraryScreen .section a { font-size: inherit; font-style: normal; overflow-wrap: anywhere; }
+#itineraryScreen .section .subsection { margin-top: 22px; }
+#itineraryScreen .planner-note { font-size: calc(var(--copy-size) - 1px); line-height: 1.65; font-style: italic; }
+@media (max-width: 768px) {
+ #itineraryScreen { --copy-size: 18px; --label-size: 13px; --heading-size: 16px; }
+ #itineraryScreen .section + .section { margin-top: 38px; }
+ #itineraryScreen .section h2 { margin-bottom: 16px; }
+ #itineraryScreen .section .row { gap: 12px; }
+}
