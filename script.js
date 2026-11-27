@@ -95,112 +95,6 @@ function getHotel(hotel){
 }
 
 /* ---------------------------------------------------------
-   Arrival Date
---------------------------------------------------------- */
-
-function getArrivalDate(guest){
-
-    const checkin = clean(guest.checkin);
-
-    if(checkin.includes("18")){
-        return "18 December 2026";
-    }
-
-    if(checkin.includes("19")){
-        return "19 December 2026";
-    }
-
-    const transport = clean(guest.arrival);
-
-    if(transport.includes("18")){
-        return "18 December 2026";
-    }
-
-    if(transport.includes("19")){
-        return "19 December 2026";
-    }
-
-    return "19 December 2026";
-
-}
-
-/* ---------------------------------------------------------
-   Departure Date
---------------------------------------------------------- */
-
-function getDepartureDate(guest){
-
-    const transport = clean(guest.departure);
-
-    if(transport==="20"){
-
-        return "20 December 2026";
-
-    }
-
-    return "";
-
-}
-
-
-/* ---------------------------------------------------------
-   Arrival Transport
---------------------------------------------------------- */
-
-function getArrivalTransport(guest){
-
-    if(isSelfArranged(guest.arrival)){
-
-        return{
-
-            title:"Arranged independently"
-
-        };
-
-    }
-
-    const hotel = getHotel(guest.hotel);
-
-    return{
-
-        date:getArrivalDate(guest),
-
-        time:hotel.arrivalShuttle
-
-    };
-
-}
-
-
-/* ---------------------------------------------------------
-   Departure Transport
---------------------------------------------------------- */
-
-function getDepartureTransport(guest){
-
-    if(isSelfArranged(guest.departure)){
-
-        return{
-
-            title:"Arranged independently"
-
-        };
-
-    }
-
-    return{
-
-        title:"Airport Shuttle",
-
-        date:getDepartureDate(guest),
-
-        time:"12:00 PM"
-
-    };
-
-}
-
-/* ---------------------------------------------------------
    Find Guest
 --------------------------------------------------------- */
 
@@ -210,7 +104,7 @@ function findGuest(name){
 
     return guests.find(g=>{
 
-        return clean(g.name).toLowerCase()===name;
+        return clean(g.name).toLowerCase()===name || (g.alias && clean(g.alias).toLowerCase()===name);
 
     });
 
@@ -222,119 +116,24 @@ function findGuest(name){
 ========================================================== */
 
 function showItinerary(guest){
-
-    const hotel = getHotel(guest.hotel);
-
-    /* ----------------------------------
-       Welcome
-    ----------------------------------- */
-
-    byId("welcomeName").textContent =
-        `Welcome, ${guest.name}`;
-
-    /* ----------------------------------
-       Intro
-    ----------------------------------- */
-
-    const intro = document.querySelector(
-        "#itineraryScreen .intro"
-    );
-
-    intro.textContent =
-        "Your personalised accommodation and transport arrangements for the wedding weekend are below.";
-
-    /* ----------------------------------
-       Hotel
-    ----------------------------------- */
-
-    const hotelName = byId("hotelName");
-    const stayDates = byId("stayDates");
-    const checkin = byId("checkin");
-    const checkout = byId("checkout");
-
-  if (!hotel) {
-
-    hotelName.classList.add("self-arranged");
-
-    hotelName.textContent =
-        "Arranged independently";
-
-    stayDates.style.display = "none";
-
-    checkin.parentElement.style.display = "none";
-    checkout.parentElement.style.display = "none";
-
-} else {
-
-    hotelName.classList.remove("self-arranged");
-
-    hotelName.textContent =
-        hotel.name;
-
-    stayDates.style.display = "block";
-
-    stayDates.textContent =
-        `${getArrivalDate(guest)} – 20 December 2026`;
-
-    checkin.parentElement.style.display = "flex";
-    checkout.parentElement.style.display = "flex";
-
-    checkin.textContent =
-        `${getArrivalDate(guest)} • ${hotel.checkinTime}`;
-
-    checkout.textContent =
-        `20 December 2026 • ${hotel.checkoutTime}`;
-
-}
-
-    /* ----------------------------------
-   Arrival Transport
------------------------------------ */
-
-const arrival = getArrivalTransport(guest);
-
-if (arrival.title === "Arranged independently") {
-
-    byId("arrivalTransport").textContent =
-        arrival.title;
-
-} else {
-
-    byId("arrivalTransport").textContent =
-        `${arrival.date} • ${arrival.time}`;
-
-}
-
-
-/* ----------------------------------
-   Departure Transport
------------------------------------ */
-
-const departure = getDepartureTransport(guest);
-
-if (departure.title === "Arranged independently") {
-
-    byId("departureTransport").textContent =
-        departure.title;
-
-} else {
-
-    byId("departureTransport").textContent =
-    `${departure.date} • ${departure.time}`;
-
-}
-
-/* ----------------------------------
-   Transport Note
------------------------------------ */
-
-const usingWeddingTransport =
-    !isSelfArranged(guest.arrival) ||
-    !isSelfArranged(guest.departure);
-
-byId("transportNote").style.display =
-    usingWeddingTransport ? "block" : "none";
-
+ const hotel=getHotel(guest.hotel), grand=guest.hotel==='Grand Wara';
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const row=(label,value)=>`<div class="row"><span>${esc(label)}</span><span>${esc(value)}</span></div>`;
+ byId('welcomeName').textContent=`Welcome, ${guest.name}`;
+ byId('hotelName').textContent=hotel?hotel.name:'Self-arranged';
+ byId('stayDates').style.display='none';
+ for(const id of ['checkin','checkout']) byId(id).parentElement.style.display=hotel && (id!=='checkout' || guest.checkout)?'flex':'none';
+ byId('checkin').textContent=hotel?`${guest.checkin} December 2026 • From ${hotel.checkinTime}`:'';
+ byId('checkout').textContent=hotel && guest.checkout?`${guest.checkout} December 2026 • By ${hotel.checkoutTime}`:'';
+ const a=guest.arrival;
+ byId('arrivalDetails').innerHTML=a?'<p>Your transportation to Khao Yai has been arranged for you.</p>'+row('Date',`${a.date} December 2026`)+row('Departure',a.time)+row('Meeting Point',a.airport?'Suvarnabhumi Airport (BKK), Level 2 (Arrivals), just past Door 4, inside the passenger terminal.':a.location)+(a.airport?`<p>Our designated airport greeters will be waiting with our wedding sign to welcome you and guide you to your vehicle.</p><p><strong>Airport Greeters (WhatsApp)</strong></p><p><a href="https://wa.me/66656453655">Khun Wut: +66 65 645 3655</a></p><p><a href="https://wa.me/66809727188">Khun Lek: +66 80 972 7188</a></p>`:'')+(a.time.includes('to follow')?'':'<p class="transport-note">Please arrive at least 15 minutes before your scheduled departure.</p>'): '<p>Self-arranged</p>';
+ byId('airportHelp').style.display=a?.airport?'block':'none';
+ byId('weddingTransfer').style.display=grand?'block':'none';
+ byId('morningAfter').style.display=hotel?'block':'none';
+ byId('morningDetails').innerHTML=grand?`<p>Breakfast is included with your stay at Grand Wara.</p><p>For those who would like to explore a little more of Khao Yai, we've also arranged complimentary shuttles to the nearby MAA Café, where we hope to see you!</p><p>Shuttles will operate every 15 minutes between Grand Wara and MAA Café from 9:00 AM, with the final return shuttle departing MAA Café at 11:30 AM.</p>${guest.checkout!==20?'':'<p>Please remember to allow sufficient time for check-out and luggage collection for your journey.</p>'}`:`<p>Breakfast is included with your stay at Mövenpick Khao Yai.</p><p>We hope to catch some of you over breakfast before you head off!</p>${guest.checkout!==20?'':'<p>Please allow sufficient time for check-out before your scheduled departure.</p>'}`;
+ const d=guest.departure;
+ byId('returnHeading').textContent=guest.extended?'Your Onward Journey':'Your Return Transfer';
+ byId('returnDetails').innerHTML=d?'<p>We have arranged your return transportation as follows:</p>'+row('Date','20 December 2026')+row('Departure',d.time)+row('Pick-up',d.location)+row('Destination',d.destination)+'<p>Please be ready at your designated meeting point at least 15 minutes before departure.</p><p>We hope you\'ve had a wonderful weekend celebrating with us. Safe travels!</p>':row('Date','20 December 2026')+row('Transport','Self-arranged')+(guest.extended?'<p>We hope you enjoy the rest of your time in Khao Yai!</p>':'');
 /* ----------------------------------
    Extend Your Stay
 ----------------------------------- */
