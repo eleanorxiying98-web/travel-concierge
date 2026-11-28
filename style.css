@@ -1463,3 +1463,6 @@ img{
 #itineraryScreen .pickup-value { min-width: 0; text-align: right; font-size: var(--copy-size); overflow-wrap: anywhere; }
 #itineraryScreen .pickup-address { font-size: calc(var(--copy-size) - 2px); color: #75685d; line-height: 1.5; margin-top: 4px; font-style: normal; }
 @media(max-width:768px) { #itineraryScreen .pickup-value { text-align: left; } }
+
+#itineraryScreen .airport-sign { margin: 18px 0; }
+#itineraryScreen .airport-sign img { display:block; width:280px; max-width:100%; height:auto; margin:12px 0; }
