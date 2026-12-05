@@ -137,7 +137,7 @@ function showItinerary(guest){
  byId('returnDetails').innerHTML=d?'<p>We have arranged your return transportation as follows:</p>'+row('Date','20 December 2026')+row('Departure',d.time)+row('Pick-up',d.location)+row('Destination',d.destination)+'<p class="transport-note">Please be ready at your designated meeting point at least 15 minutes before departure.</p>':row('Date','20 December 2026')+row('Transport','Self-arranged')+(guest.extended?'<p>We hope you enjoy the rest of your time in Khao Yai!</p>':'');
  const contact=byId('hotelContact');
  contact.style.display=hotel?'block':'none';
- contact.innerHTML=!hotel?'':grand?`<div class="timing-label">Hotel Contact</div><p>Please contact Khun Air, the English-speaking owner, via <a href="https://line.me/ti/p/FhWkKRw3PW" target="_blank" rel="noopener noreferrer">LINE</a>.</p>`:`<div class="timing-label">Hotel Contact</div><p>Please contact the hotel at <a href="mailto:Resort.KhaoYai.Reservation@movenpick.com">Resort.KhaoYai.Reservation@movenpick.com</a></p>`;
+ contact.innerHTML=!hotel?'':grand?`<h3>During Your Stay</h3><p>For assistance with your accommodation at Grand Wara, please contact Khun Air, the English-speaking owner, via <a href="https://line.me/ti/p/FhWkKRw3PW" target="_blank" rel="noopener noreferrer">LINE</a>.</p>`:`<h3>During Your Stay</h3><p>For assistance with your accommodation, please contact the hotel at <a href="mailto:Resort.KhaoYai.Reservation@movenpick.com">Resort.KhaoYai.Reservation@movenpick.com</a></p>`;
     /* ----------------------------------
        Screen Transition
     ----------------------------------- */
