@@ -258,7 +258,12 @@
     "hotel": "Movenpick",
     "checkin": 19,
     "checkout": 20,
-    "arrival": null,
+    "arrival": {
+      "date": 18,
+      "time": "11:00 AM",
+      "location": "Waldorf Astoria Bangkok",
+      "airport": false
+    },
     "departure": {
       "time": "12:00 PM",
       "location": "Movenpick",
@@ -270,7 +275,12 @@
     "hotel": "Movenpick",
     "checkin": 19,
     "checkout": 20,
-    "arrival": null,
+    "arrival": {
+      "date": 18,
+      "time": "11:00 AM",
+      "location": "Waldorf Astoria Bangkok",
+      "airport": false
+    },
     "departure": {
       "time": "12:00 PM",
       "location": "Movenpick",
@@ -284,7 +294,7 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "Exact pickup time to follow",
+      "time": "11:00 AM",
       "location": "Kolit Apartment\n55, 28 Kolit Alley, Thanon Phaya Thai, Ratchathewi, Bangkok 10400, Thailand",
       "airport": false
     },
@@ -301,7 +311,7 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "Exact pickup time to follow",
+      "time": "11:00 AM",
       "location": "Kolit Apartment\n55, 28 Kolit Alley, Thanon Phaya Thai, Ratchathewi, Bangkok 10400, Thailand",
       "airport": false
     },
@@ -318,7 +328,7 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "Exact pickup time to follow",
+      "time": "11:00 AM",
       "location": "Kolit Apartment\n55, 28 Kolit Alley, Thanon Phaya Thai, Ratchathewi, Bangkok 10400, Thailand",
       "airport": false
     },
@@ -335,7 +345,7 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "Exact pickup time to follow",
+      "time": "11:00 AM",
       "location": "Kolit Apartment\n55, 28 Kolit Alley, Thanon Phaya Thai, Ratchathewi, Bangkok 10400, Thailand",
       "airport": false
     },
@@ -352,8 +362,8 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "Exact pickup time to follow",
-      "location": "Beanstalk Bangkok\n299 301 Surawong Rd, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
+      "time": "11:00 AM",
+      "location": "Banyan Tree Bangkok\n21/100 South Sathon Road, Thung Maha Mek, Sathon, Bangkok 10120, Thailand",
       "airport": false
     },
     "departure": {
@@ -369,8 +379,8 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "Exact pickup time to follow",
-      "location": "Beanstalk Bangkok\n299 301 Surawong Rd, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
+      "time": "11:00 AM",
+      "location": "Banyan Tree Bangkok\n21/100 South Sathon Road, Thung Maha Mek, Sathon, Bangkok 10120, Thailand",
       "airport": false
     },
     "departure": {
@@ -386,7 +396,7 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "10:00 AM",
+      "time": "11:00 AM",
       "location": "Pullman Bangkok Hotel G\n188 Si Lom Rd, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
       "airport": false
     },
@@ -403,7 +413,7 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "10:00 AM",
+      "time": "11:00 AM",
       "location": "Pullman Bangkok Hotel G\n188 Si Lom Rd, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
       "airport": false
     },
@@ -420,7 +430,7 @@
     "checkout": 20,
     "arrival": {
       "date": 18,
-      "time": "10:00 AM",
+      "time": "11:00 AM",
       "location": "Pullman Bangkok Hotel G\n188 Si Lom Rd, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
       "airport": false
     },
@@ -447,12 +457,7 @@
     "hotel": "Grand Wara",
     "checkin": 18,
     "checkout": 20,
-    "arrival": {
-      "date": 18,
-      "time": "10:00 AM",
-      "location": "Pullman Bangkok Hotel G\n188 Si Lom Rd, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
-      "airport": false
-    },
+    "arrival": null,
     "departure": {
       "time": "12:00 PM",
       "location": "Grand Wara",
